@@ -4,11 +4,14 @@
 //
 // SMTP settings come from .env (see .env.example). Without SMTP_HOST the server runs in
 // dry-run mode: emails are printed to the console instead of being sent.
-// On Vercel, files in public/ are served directly by Vercel; this server only handles /api/rsvp.
+// On Vercel, files in public/ are served directly by Vercel; this server only handles /api/*.
 // Each RSVP submission:
+//   0. saves it on the main site (lib/registrants.js, CONF_API_URL in .env), which also tells the CRM;
+//      the admin sees the list at www.pro-algo.com/contracts/conferences
 //   1. emails the details to public/js/content.js → rsvp.notify.recipients
-//   2. emails a confirmation to the attendee (only if they're attending)
+//   2. emails a confirmation to the attendee (events with a Meet link: everyone; otherwise only if attending)
 //   3. POSTs the data to the Make scenario at MAKE_WEBHOOK_URL (.env)
+// GET /api/reminders (Vercel cron, 08:00 Israel time) sends that day's reminder — see handleReminders.
 
 const fs = require("fs");
 const http = require("http");
@@ -16,6 +19,7 @@ const path = require("path");
 const nodemailer = require("nodemailer");
 const { loadContent } = require("./lib/load-content");
 const { buildRsvpEmail, buildConfirmationEmail } = require("./lib/emails");
+const { addRegistrant, mark, listRegistrants } = require("./lib/registrants");
 
 const ROOT = __dirname;
 const PUBLIC_DIR = path.join(ROOT, "public");
@@ -58,7 +62,7 @@ async function sendNotification(data, content) {
 
 // 2) Confirmation to the attendee — only when they confirmed attendance
 async function sendConfirmation(data, content) {
-  if (!data.attending) return "skipped";
+  if (!data.attending && !content.meet) return "skipped"; // events with a Meet link: everyone gets the link
   if (!content.rsvp.confirmation) throw new Error("rsvp.confirmation in public/js/content.js is missing");
   await sendMail({ to: data.email, ...buildConfirmationEmail(data, content) });
 }
@@ -97,13 +101,18 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 function validateRsvp(body) {
   const str = (v, max) => (typeof v === "string" ? v.trim().slice(0, max) : "");
   const data = {
-    attending: body.attending === true,
+    // body.coming ("כן"/"לא"), body.updates and the extra fields come from the industry-ai page
+    attending: body.attending === true || body.coming === "כן",
     name: str(body.name, 100),
     company: str(body.company, 150),
     phone: str(body.phone, 30),
     email: str(body.email, 200),
-    consent: body.consent === true,
-    event: body.event === "zoom" ? "zoom" : "",
+    consent: body.consent === true || body.updates === true,
+    role: str(body.role, 50),
+    size: str(body.size, 20),
+    count: str(body.count, 10),
+    source: str(body.source, 20) || "form",
+    event: ["zoom", "industry"].includes(body.event) ? body.event : "",
     submittedAt: new Date()
   };
   const digits = data.phone.replace(/\D/g, "");
@@ -178,6 +187,14 @@ async function handleRsvp(req, res) {
     return sendJson(res, 500, { ok: false, error: "server_error" });
   }
 
+  let saved = null;
+  try {
+    saved = await addRegistrant(data, content);
+    if (saved && !saved.crm) console.warn("[rsvp] saved on the site, but the CRM was not told (see the row on the site)");
+  } catch (err) {
+    console.error("[rsvp] saving on the site failed:", err.message);
+  }
+
   const [notification, confirmation, make] = await Promise.allSettled([
     sendNotification(data, content),
     sendConfirmation(data, content),
@@ -187,11 +204,59 @@ async function handleRsvp(req, res) {
   if (confirmation.status === "rejected") console.error("[rsvp] confirmation email failed:", confirmation.reason.message);
   if (make.status === "rejected") console.error("[rsvp] Make webhook failed:", make.reason.message);
 
-  // The RSVP counts as received if it reached the team by email or reached Make
+  // Tick "confirmation sent" on the site
+  if (saved && confirmation.status === "fulfilled" && confirmation.value !== "skipped") {
+    await mark(saved.id, "confirmation").catch((err) => console.error("[rsvp] site mark failed:", err.message));
+  }
+
+  // The RSVP counts as received if it reached the team by email, the site or Make
   const recorded =
-    notification.status === "fulfilled" || (make.status === "fulfilled" && make.value !== "skipped");
+    notification.status === "fulfilled" || Boolean(saved) || (make.status === "fulfilled" && make.value !== "skipped");
   if (!recorded) return sendJson(res, 500, { ok: false, error: "send_failed" });
   sendJson(res, 200, { ok: true });
+}
+
+// GET /api/reminders — called by Vercel cron at 08:00 Israel time (vercel.json).
+// Sends today's reminder (content.reminders[].date) to everyone registered on the site who hasn't had it,
+// and ticks it there, so a second run the same day sends nothing new.
+// Vercel sends "Authorization: Bearer <CRON_SECRET>". ?date=YYYY-MM-DD overrides today (testing).
+const REMINDER_EVENT = "industry";
+
+async function handleReminders(req, res) {
+  const secret = process.env.CRON_SECRET;
+  if (!secret || req.headers.authorization !== `Bearer ${secret}`) return sendJson(res, 401, { ok: false });
+
+  const params = new URL(req.url, "http://localhost").searchParams;
+  const today = params.get("date") || new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jerusalem" }).format(new Date());
+  const content = loadContent(REMINDER_EVENT);
+  const i = (content.reminders || []).findIndex((r) => r.date === today);
+  if (i < 0) return sendJson(res, 200, { ok: true, date: today, sent: 0, note: "no reminder today" });
+
+  const column = `reminder${i + 1}`;
+  let rows;
+  try {
+    rows = await listRegistrants(content.eventKey);
+  } catch (err) {
+    console.error("[reminders] reading the registrants failed:", err.message);
+    return sendJson(res, 500, { ok: false, error: "registrants" });
+  }
+
+  // ponytail: one email at a time; fine for a few hundred registrants, batch if it ever times out
+  let sent = 0;
+  let failed = 0;
+  for (const r of rows) {
+    if (r[`${column}At`] || !EMAIL_RE.test(r.email)) continue;
+    try {
+      await sendMail({ to: r.email, ...buildConfirmationEmail(r, content, content.reminders[i], { invite: false }) });
+      await mark(r.id, column);
+      sent++;
+    } catch (err) {
+      failed++;
+      console.error(`[reminders] ${column} to ${r.email} failed:`, err.message);
+    }
+  }
+  console.log(`[reminders] ${today} ${column}: sent ${sent}, failed ${failed}`);
+  sendJson(res, failed ? 500 : 200, { ok: !failed, date: today, reminder: i + 1, sent, failed });
 }
 
 const MIME = {
@@ -239,6 +304,10 @@ const server = http.createServer((req, res) => {
   if (req.url === "/api/rsvp") {
     if (req.method !== "POST") return sendJson(res, 405, { ok: false, error: "method_not_allowed" });
     return handleRsvp(req, res);
+  }
+  if (req.url.startsWith("/api/reminders")) {
+    if (req.method !== "GET") return sendJson(res, 405, { ok: false, error: "method_not_allowed" });
+    return handleReminders(req, res);
   }
   if (req.method !== "GET" && req.method !== "HEAD") {
     res.writeHead(405);
