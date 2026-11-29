@@ -5,7 +5,8 @@
   "description": "Pro Algorithm conference landing page, RSVP email sender and email-invite generator",
   "scripts": {
     "start": "node server.js",
-    "email": "node scripts/generate-email.js"
+    "email": "node scripts/generate-email.js",
+    "check": "node scripts/check.js"
   },
   "engines": {
     "node": ">=21.7"

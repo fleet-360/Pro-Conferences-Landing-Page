@@ -1,0 +1,57 @@
+// npm run check — asserts on the industry-ai event config, Meet links and the calendar invite.
+// Optional: node scripts/check.js out-dir → also writes the confirmation + reminder emails as .html
+const assert = require("assert");
+const fs = require("fs");
+const path = require("path");
+const { loadContent } = require("../lib/load-content");
+const { buildConfirmationEmail, meetInfo, buildIcs } = require("../lib/emails");
+
+process.env.MEET_URL = process.env.MEET_URL || "https://meet.google.com/abc-defg-hij";
+const c = loadContent("industry");
+const meet = meetInfo(c);
+assert.ok(c.meet.url.startsWith("https://meet.google.com/"), "content-industry.js meet.url");
+
+// 10:00–13:00 Israel (UTC+2 in December)
+assert.strictEqual(meet.startUtc, "20261215T080000Z");
+assert.strictEqual(meet.endUtc, "20261215T110000Z");
+assert.ok(meet.calendarUrl.includes("dates=20261215T080000Z/20261215T110000Z"));
+
+// Dates and weekdays as on the page
+const weekday = (iso) => new Date(iso + "T12:00:00Z").toLocaleDateString("he-IL", { weekday: "long", timeZone: "UTC" });
+assert.strictEqual(weekday("2026-12-15"), "יום שלישי");
+assert.ok(c.details.find((d) => d.key === "date").value.startsWith("יום שלישי, 15.12.2026"));
+assert.strictEqual(c.reminders.map((r) => r.date).join(), "2026-12-13,2026-12-14,2026-12-15");
+
+// Invite: CRLF lines, none longer than 75 bytes, attendee + organizer present
+const data = { name: "ישראל ישראלי", email: "test@example.com" };
+const ics = buildIcs(data, c, meet);
+ics.split("\r\n").forEach((l) => assert.ok(Buffer.byteLength(l) <= 75, `long ics line: ${l}`));
+assert.ok(ics.includes("ORGANIZER;CN=Pro Algorithm:mailto:office@pro-algo.com"));
+assert.ok(ics.includes("mailto:test@example.com"));
+
+// Confirmation carries the invite; reminders don't, but both have the Meet button
+const conf = buildConfirmationEmail(data, c);
+assert.ok(conf.icalEvent && conf.html.includes(meet.url));
+const rem = buildConfirmationEmail(data, c, c.reminders[2], { invite: false });
+assert.ok(!rem.icalEvent && rem.html.includes(meet.url) && rem.subject.includes("היום"));
+
+// Without a Meet link the emails still build (no Meet block)
+delete process.env.MEET_URL;
+c.meet.url = "";
+assert.strictEqual(meetInfo(c), null);
+assert.ok(!buildConfirmationEmail(data, c).icalEvent);
+
+const out = process.argv[2];
+if (out) {
+  fs.mkdirSync(out, { recursive: true });
+  const logo = path.join(__dirname, "..", "public", "assets", "images", "MAIN-LOGO.png");
+  const html = (m) => m.html.replace(/cid:[\w-]+/, "file:///" + logo.replace(/\\/g, "/"));
+  fs.writeFileSync(path.join(out, "confirmation.html"), html(conf));
+  c.reminders.forEach((r, i) => {
+    process.env.MEET_URL = "https://meet.google.com/abc-defg-hij";
+    fs.writeFileSync(path.join(out, `reminder${i + 1}.html`), html(buildConfirmationEmail(data, c, r, { invite: false })));
+  });
+  fs.writeFileSync(path.join(out, "invite.ics"), ics);
+  console.log("emails written to", out);
+}
+console.log("check ok");

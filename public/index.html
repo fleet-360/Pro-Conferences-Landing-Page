@@ -1,109 +1,386 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
-  <!-- Meta Pixel Code -->
-  <script>
-    !function(f,b,e,v,n,t,s)
-    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-    n.queue=[];t=b.createElement(e);t.async=!0;
-    t.src=v;s=b.getElementsByTagName(e)[0];
-    s.parentNode.insertBefore(t,s)}(window, document,'script',
-    'https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init', '915447618249159');
-    fbq('track', 'PageView');
-    </script>
-    <noscript><img height="1" width="1" style="display:none"
-    src="https://www.facebook.com/tr?id=915447618249159&ev=PageView&noscript=1"
-    /></noscript>
-    <!-- End Meta Pixel Code -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>המפעל בעידן ה-AI | Pro Algorithm</title>
+<meta name="description" content="מאסטרקלאס אונליין למנכ״לים ובעלי מפעלים: איך AI מוריד מהעובדים שלכם את העבודה הידנית — עם אותם אנשים, בלי לשבש את הייצור.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&family=Poppins:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: executive, short, confident; an invitation, not a brochure
+   IDEA: one calm centered column, modeled on the previous conference page
+   PICTURE: big speaker photos, big gradient numbers
+   COLOUR and TYPE: Pro Algorithm brand; light ground, blue to violet gradient; Heebo
+   LAYOUT: centered hero, numbered takeaways, alternating speaker rows, RSVP card at the end */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f6f9,#0f1020);--card:light-dark(#fff,#181a30);--soft:light-dark(#eef0ff,#20224a);
+--ink:light-dark(#111222,#eceeff);--mute:light-dark(#555872,#a9acc8);--line:light-dark(#e3e4ee,#2c2e52);
+--a:#4459f2;--b:#6d2fc2;--g:linear-gradient(120deg,var(--a),var(--b));--sh:0 18px 40px -20px rgba(68,89,242,.4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Heebo,system-ui,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.15;text-wrap:balance}
+h2{font-size:clamp(26px,3vw,34px);font-weight:800;text-align:center;margin-bottom:36px}
+p{margin:0 0 10px}a{color:inherit}
+.gt{background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 34px;border:0;border-radius:12px;background:var(--g);color:#fff;font:700 17px Heebo,sans-serif;text-decoration:none;cursor:pointer;box-shadow:var(--sh)}
+:focus-visible{outline:3px solid #9aa6ff;outline-offset:2px}
+.blob{position:absolute;border-radius:50% 46% 54% 48%;background:var(--g);pointer-events:none}
+.dots{position:absolute;width:44px;height:30px;background:radial-gradient(circle,var(--a) 2.4px,transparent 3px) 0 0/14px 14px;pointer-events:none}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+section{padding:70px 0}
 
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pro Algorithm</title>
-  <meta name="description" content="">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Poppins:wght@700&family=Heebo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="icon" type="image/png" href="assets/images/Icon-black.png">
+/* offer ticker */
+.tk{position:sticky;top:0;z-index:25;display:block;overflow:hidden;background:var(--g);color:#fff;text-decoration:none;font-weight:500;font-size:13px}
+.tk-track{display:flex;width:max-content;animation:tk 60s linear infinite}
+.tk:hover .tk-track{animation-play-state:paused}
+.tk span{padding:5px 0;white-space:nowrap}
+.tk span::after{content:"✦";margin:0 22px;opacity:.6}
+.tk s{opacity:.75}.tk b{font-weight:800;color:#ffe27a}
+@keyframes tk{to{transform:translateX(50%)}}
+@media(prefers-reduced-motion:reduce){.tk-track{animation:none;width:auto;justify-content:center}.tk span:nth-child(n+2){display:none}.tk span::after{display:none}}
+/* hero */
+header{position:relative;text-align:center;padding:40px 20px 0}
+header .blob{opacity:.9}
+.logo{width:min(440px,72vw);height:auto;position:relative}
+:root[data-theme=dark] .logo{filter:brightness(0) invert(1)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .logo{filter:brightness(0) invert(1)}}
+.hero{text-align:center;padding-top:44px}
+.pill{display:inline-block;padding:6px 16px;border-radius:99px;background:var(--soft);color:var(--a);font-weight:700;font-size:14px;margin-bottom:16px}
+.kicker{margin:10px 0 10px;font-size:clamp(24px,3vw,36px);font-weight:900;color:var(--a);letter-spacing:.5px}
+.kw{display:inline-block;background:var(--g);color:#fff;padding:0 18px 2px;border-radius:12px;margin-inline-end:6px;box-shadow:var(--sh)}
+h1{font-size:clamp(38px,5.4vw,62px);font-weight:900;letter-spacing:-1px;margin-bottom:18px}
+.hook{font-size:clamp(21px,2.5vw,28px);font-weight:800;line-height:1.3;margin:0 auto 10px;max-width:640px}
+.sub{color:var(--mute);max-width:620px;margin:0 auto 26px}.sub b{color:var(--ink)}
+.facts{display:flex;justify-content:center;gap:clamp(28px,7vw,80px);margin:48px 0 0;flex-wrap:wrap}
+.facts div{display:grid;justify-items:center;gap:10px;font-weight:700;font-size:15px;max-width:170px}
+.facts svg{width:58px;height:58px}
+.big{margin-top:44px;font-weight:700;color:var(--mute)}
+.big b{display:block;font:900 clamp(44px,6vw,64px)/1.05 Poppins,Heebo}
+
+/* numbered cards */
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.cards div{background:linear-gradient(180deg,var(--card) 35%,var(--soft));border-radius:14px;padding:22px 20px 30px;box-shadow:0 20px 40px -32px rgba(50,50,120,.5)}
+.cards em{display:block;font:900 54px/1 Poppins;font-style:normal;margin-bottom:14px}
+.cards b{display:block;font-size:17px;margin-bottom:4px}.cards span{color:var(--mute);font-size:15px}
+@media(max-width:820px){.cards{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.cards{grid-template-columns:1fr}}
+
+/* speakers */
+.sp{display:grid;grid-template-columns:240px minmax(0,1fr);gap:56px;align-items:center;margin-bottom:76px}
+.sp:last-of-type{margin-bottom:0}
+.sp:nth-of-type(even){grid-template-columns:minmax(0,1fr) 240px}
+.sp:nth-of-type(even) .ph{order:2}
+.ph{position:relative}
+.ph .blob{width:78px;height:72px;top:-26px;left:-26px}
+.sp:nth-of-type(even) .ph .blob{left:auto;right:-26px}
+.ph .dots{bottom:-26px;right:8px}
+.ph img{position:relative;display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 20%;border-radius:14px;box-shadow:0 24px 40px -22px rgba(50,50,120,.55)}
+.sp h3{font-size:clamp(26px,3vw,32px);font-weight:800}
+.sp .r{font-weight:700;font-size:18px;margin:4px 0 14px;color:var(--mute)}
+.sp .t{font-size:20px;font-weight:800;margin-bottom:10px}
+.sp .t small{font:700 13px Poppins,Heebo;color:var(--a);background:var(--soft);border-radius:99px;padding:2px 10px;margin-inline-start:8px;vertical-align:middle;white-space:nowrap}
+.sp ul{margin:0 0 12px;padding-inline-start:18px;color:var(--mute)}
+.sp q{display:block;quotes:none;font-weight:700}
+.after{text-align:center;color:var(--mute);margin-top:60px}
+@media(max-width:720px){.sp,.sp:nth-of-type(even){grid-template-columns:1fr;gap:30px}.sp:nth-of-type(even) .ph{order:0}.ph{width:200px;margin:0 auto}}
+
+/* about */
+.about{max-width:700px;margin:0 auto;text-align:center;font-size:18px;color:var(--mute)}
+.vision{margin-top:26px;font-size:clamp(20px,2.3vw,25px);font-weight:800;color:var(--ink);line-height:1.35}
+.vision span{display:block;font:700 14px Heebo;color:var(--a);margin-bottom:6px}
+/* offer */
+.offer{border-radius:20px;padding:clamp(24px,4vw,44px);text-align:center;border:2px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,var(--g) border-box;box-shadow:0 30px 60px -40px rgba(50,50,120,.5)}
+.offer h2{margin-bottom:8px}.offer>p{color:var(--mute);max-width:560px;margin:0 auto}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:30px 0;text-align:start}
+.steps em{display:block;font:900 34px/1 Poppins;font-style:normal;margin-bottom:8px}
+.steps b{display:block}.steps span{color:var(--mute);font-size:15px}
+.price{display:flex;justify-content:center;align-items:baseline;gap:16px;flex-wrap:wrap}
+.price s{color:var(--mute);font-size:22px}.price b{font:900 clamp(42px,5.5vw,58px)/1 Poppins,Heebo}
+.price small{font-weight:700;font-size:18px}
+.nocommit{margin:14px 0 0;font-weight:700}
+@media(max-width:640px){.steps{grid-template-columns:1fr}}
+/* clients */
+.logos{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:18px 34px}
+.logos span{background:light-dark(transparent,#fff);border-radius:8px;padding:4px 8px}
+.logos img{height:40px;width:auto;max-width:130px;object-fit:contain;filter:grayscale(1);opacity:.6}
+.press{margin-top:40px}.press img{height:22px}
+.press-t{text-align:center;color:var(--mute);font-size:14px;margin:40px 0 14px}
+
+/* rsvp */
+.rv{position:relative}
+.rv>.blob{width:110px;height:100px;top:40px;left:-30px}
+.rv>.blob.b2{width:80px;height:100px;top:auto;bottom:30%;left:auto;right:-40px;opacity:.85}
+.rv>.dots{top:44px;right:30px}
+.card{position:relative;background:var(--card);border-radius:20px;padding:clamp(22px,4vw,40px);box-shadow:0 30px 60px -36px rgba(50,50,120,.5)}
+.top{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px 20px}
+.top h3{font-size:26px;font-weight:800}.when{color:var(--a);font-weight:700;font-size:15px}
+.note{color:var(--mute);font-size:15px;margin:4px 0 20px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.seg button{min-height:46px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 15px Heebo;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--g);color:#fff;border-color:transparent;font-weight:700}
+.grid input,.grid select{width:100%;min-height:46px;border:1px solid var(--line);border-radius:10px;padding:0 14px;font:16px Heebo;background:var(--card);color:var(--ink)}
+.seg{margin-bottom:12px}
+.chk{display:flex;gap:8px;align-items:flex-start;font-size:14px;color:var(--mute);margin:16px 0 22px}
+.chk input{width:18px;height:18px;accent-color:var(--a);margin-top:3px;flex:none}
+.c{text-align:center}
+.err{color:#d12f4f;font-size:14px;min-height:20px;margin-top:8px;text-align:center}
+.done{display:none;text-align:center;padding:10px 0}.done h3{font-size:24px;margin:6px 0}
+.fine{text-align:center;color:var(--mute);font-size:13px;margin-top:6px}
+hr{border:0;border-top:1px solid var(--line);margin:34px 0}
+.ct h3{font-size:24px;font-weight:800}.ct p{color:var(--mute);font-size:15px;margin:4px 0 20px}
+.ctc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.ctc a{display:grid;justify-items:center;gap:6px;border:1px solid var(--line);border-radius:12px;padding:18px 10px;text-decoration:none;font-size:15px}
+.ctc i{width:42px;height:42px;border-radius:50%;background:var(--g);display:grid;place-items:center}
+.ctc i svg{width:20px;height:20px}
+.ctc b{font-size:16px}.ctc span{color:var(--mute)}
+@media(max-width:560px){.grid,.ctc{grid-template-columns:1fr}}
+footer{text-align:center;color:var(--mute);font-size:14px;padding:10px 0 110px}
+.bar{position:fixed;inset:auto 0 0 0;z-index:20;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:12px 20px calc(12px + env(safe-area-inset-bottom));transition:transform .3s}
+.bar form{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:10px}
+.bar .lbl{margin:0 0 0 6px;font-weight:800;white-space:nowrap;line-height:1.3}.bar .lbl span{display:block;font-weight:400;font-size:13px;color:var(--mute)}
+.bar input,.bar select{flex:1 1 0;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;font:15px Heebo;background:var(--card);color:var(--ink)}
+.bar select{flex:0 0 140px}
+.bar .btn{min-height:44px;padding:0 22px;flex:none}
+.berr{position:absolute;bottom:100%;inset-inline:0;text-align:center;background:#d12f4f;color:#fff;font-size:14px;padding:6px}.berr:empty{display:none}
+.bdone{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;min-height:44px}
+.bar [hidden]{display:none}
+.bar[data-step="1"] .s2,.bar[data-step="2"] .s1{display:none}
+/* desktop: the registration card sits on the side and takes a quarter of the page */
+@media(min-width:1000px){
+ body{padding-left:25vw}
+ .tk{margin-left:-25vw}
+ .bar{inset:auto;left:20px;top:50%;transform:translateY(-50%);width:calc(25vw - 40px);max-height:calc(100vh - 40px);overflow:auto;border:1px solid var(--line);border-radius:20px;padding:28px 22px;background:var(--card);backdrop-filter:none;box-shadow:0 30px 60px -30px rgba(50,50,120,.45)}
+ .bar form{flex-direction:column;align-items:stretch;gap:10px}
+ .bar .lbl{margin:0 0 8px;white-space:normal;font-size:23px}.bar .lbl span{font-size:14px;margin-top:4px}
+ .bar input,.bar select{flex:none;width:100%}
+ .bar .btn{width:100%;margin-top:6px}
+ .berr{position:static;border-radius:8px}
+ .bdone{flex-direction:column;text-align:center}
+ footer{padding-bottom:40px}
+}
+@media(max-width:999px){.bar.hide{transform:translateY(110%)}.bar form{flex-wrap:wrap}.bar .lbl{display:none}.bar input,.bar select{flex:1 1 calc(50% - 5px)}.bar .btn{flex:1 1 100%}.bar:not(.open) input,.bar:not(.open) select{display:none}}
+@media(prefers-reduced-motion:reduce){.bar{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
-  <div class="page">
-    <img class="deco deco--top-right" id="deco-top-right" alt="" aria-hidden="true">
-    <img class="deco deco--top-left" id="deco-top-left" alt="" aria-hidden="true">
+<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="g" x1="0" x2="1"><stop stop-color="#4459f2"/><stop offset="1" stop-color="#6d2fc2"/></linearGradient></defs></svg>
 
-    <header class="hero">
-      <img class="hero__logo" id="hero-logo">
-      <h1 class="hero__title" id="hero-title"></h1>
-      <p class="hero__subtitle" id="hero-subtitle"></p>
-      <ul class="details" id="details"></ul>
-    </header>
+<a class="tk" href="#offer" aria-label="הטבה למשתתפי הכנס: אפיון ודמו מותאם אישית ב-1,000 ש״ח במקום 10,000 ש״ח"><div class="tk-track" id="tkTrack"></div></a>
+<header>
+  <div class="blob" style="width:130px;height:120px;top:-50px;left:-50px"></div>
+  <div class="blob" style="width:90px;height:84px;top:-30px;right:-34px;opacity:.75"></div>
+  <div class="dots" style="top:40px;right:70px"></div>
+  <img class="logo" src="img/logo.png" alt="Pro Algorithm" width="674" height="66">
+</header>
 
-    <main>
-      <section class="agenda">
-        <h2 class="section-title" id="agenda-title"></h2>
-        <ol class="agenda__list" id="agenda-list"></ol>
-      </section>
+<div class="wrap">
+  <section class="hero">
+    <span class="pill">שלישי, 15.12.2026 · <bdi dir="ltr">10:00–13:00</bdi> · אונליין ב-Google Meet · ללא עלות</span>
+    <p class="kicker"><span class="kw">כנס</span> AI לתעשייה</p>
+    <h1>המפעל בעידן <span class="gt">ה-AI</span></h1>
+    <p class="hook">העובדים שלכם שווים יותר ממה שהם עושים היום.</p>
+    <p class="sub">חלק גדול מהיום שלהם הולך על הקלדות, אקסלים, מיילים והצעות מחיר. בשלוש שעות תלמדו איך AI מוריד מהם את העבודה הידנית — <b>עם אותם אנשים, בלי לפטר ובלי לשבש את הייצור.</b></p>
+    <a class="btn" href="#rsvp">להרשמה בחינם</a>
+    <div class="facts">
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="url(#g)" stroke-width="1.6"><rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="m15.5 10.5 6-3.5v10l-6-3.5z"/></svg><span id="fLoc"></span></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="url(#g)" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="fTime"></span></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="url(#g)" stroke-width="1.6"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span id="fDate"></span></div>
+    </div>
+    <p class="big"><b class="gt" dir="ltr">50%–90%</b>חיסכון בזמן העבודה על תהליכים ידניים וחוזרים</p>
+  </section>
 
-      <section class="speakers" id="speakers"></section>
+  <section>
+    <h2>עם מה יוצאים מהחדר</h2>
+    <div class="cards">
+      <div><em class="gt">01</em><b>מה להפוך לאוטומטי</b><span>אילו תהליכים שווה לקצר, ובאילו לא לגעת</span></div>
+      <div><em class="gt">02</em><b>מה באמת קורה בשטח</b><span>איך ממפים את הארגון, לא את מה שכתוב בנוהל</span></div>
+      <div><em class="gt">03</em><b>העובדים איתכם</b><span>איך הופכים עובדים ותיקים לשותפים לשינוי</span></div>
+      <div><em class="gt">04</em><b>תוכנית ל-90 יום</b><span>מה עושים ב-30, 60 ו-90 הימים הראשונים</span></div>
+    </div>
+  </section>
 
-      <section class="rsvp" id="rsvp">
-        <h2 class="section-title" id="rsvp-section-title"></h2>
+  <section>
+    <h2>המרצים</h2>
+    <div id="speakers"></div>
+    <p class="after" id="after"></p>
+  </section>
 
-        <div class="card-wrap">
-        <span class="blob blob--top" aria-hidden="true"></span>
-        <span class="blob blob--side" aria-hidden="true"></span>
-        <span class="blob blob--bottom" aria-hidden="true"></span>
-        <span class="dots dots--card" aria-hidden="true"></span>
-        <div class="card">
-          <div class="card__head">
-            <div>
-              <h3 class="card__title" id="rsvp-title"></h3>
-              <p class="card__subtitle" id="rsvp-subtitle"></p>
-            </div>
-            <div class="card__when">
-              <span id="rsvp-date"></span>
-              <span id="rsvp-time"></span>
-            </div>
-          </div>
+  <section>
+    <h2>מי אנחנו</h2>
+    <div class="about">
+      <p>Pro Algorithm מפתחת פתרונות AI, אוטומציה ותוכנה לארגונים בתעשייה, בבנייה, באדריכלות ובתכנון — בתוך AutoCAD, SolidWorks, מערכות ה-ERP והכלים שכבר עובדים אצלכם.</p>
+      <p>לצד הפיתוח, אנחנו מלווים מפעלים וחברות גדולות בהטמעת AI בפועל: מאפיינים, בונים, ומכשירים את העובדים לעבוד עם הכלים החדשים.</p>
+      <p class="vision"><span>החזון שלנו</span>שכל מפעל בישראל יעבוד עם AI כמו עם כל כלי עבודה אחר — חכם יותר, מהיר יותר, ועם האנשים שכבר נמצאים בו.</p>
+    </div>
+  </section>
 
-          <form class="rsvp-form" id="rsvp-form" novalidate>
-            <div class="toggle" role="radiogroup">
-              <button type="button" class="toggle__btn is-active" data-attending="yes" role="radio" aria-checked="true" id="btn-yes"></button>
-              <button type="button" class="toggle__btn" data-attending="no" role="radio" aria-checked="false" id="btn-no"></button>
-            </div>
+  <section>
+    <h2>בין הלקוחות שלנו</h2>
+    <div class="logos"><span><img src="img/clients/rafael.png" alt="רפאל"></span><span><img src="img/clients/idf.png" alt="צה״ל"></span><span><img src="img/clients/mafat.png" alt="מפא״ת"></span><span><img src="img/clients/mod.png" alt="משרד הביטחון"></span><span><img src="img/clients/builders.png" alt="התאחדות הקבלנים בוני הארץ"></span><span><img src="img/clients/tau.png" alt="אוניברסיטת תל אביב"></span><span><img src="img/clients/bar-ilan.png" alt="אוניברסיטת בר-אילן"></span><span><img src="img/clients/mydesk.png" alt="myDESK"></span></div>
+    <p class="press-t">Pro Algorithm בתקשורת</p>
+    <div class="logos press"><span><img src="img/globes.png" alt="גלובס"></span><span><img src="img/calcalist.png" alt="כלכליסט"></span><span><img src="img/ynet.png" alt="ynet"></span><span><img src="img/mako.png" alt="mako"></span><span><img src="img/walla.png" alt="וואלה"></span><span><img src="img/nadlan.png" alt="מרכז הנדל״ן"></span></div>
+  </section>
 
-            <div class="fields">
-              <input class="input" type="text" name="name" id="field-name" autocomplete="name" required>
-              <input class="input" type="text" name="company" id="field-company" autocomplete="organization">
-              <input class="input" type="email" name="email" id="field-email" autocomplete="email" required dir="rtl">
-              <input class="input" type="tel" name="phone" id="field-phone" autocomplete="tel" required dir="rtl">
-            </div>
+  <section id="offer">
+    <div class="offer">
+      <span class="pill">הטבה למשתתפי הכנס בלבד</span>
+      <h2>אפיון ודמו מותאם אישית למפעל שלכם</h2>
+      <p>כל משתתפי הכנס יזכו בתהליך מלא, מהפגישה הראשונה ועד דמו עובד על תהליך אמיתי אצלכם.</p>
+      <div class="steps">
+        <div><em class="gt">01</em><b>פגישה עם ראש צוות</b><span>פגישה אצלכם, כדי להכיר את הארגון ואת התהליכים</span></div>
+        <div><em class="gt">02</em><b>אפיון</b><span>מיפוי התהליך והגדרת הפתרון שיחסוך הכי הרבה זמן</span></div>
+        <div><em class="gt">03</em><b>דמו מותאם אישית</b><span>פיתוח דמו לתהליך שלכם, תוך כשבוע</span></div>
+      </div>
+      <div class="price"><s>₪10,000</s><b class="gt">₪1,000</b><small>בלבד</small></div>
+      <p class="nocommit">ללא התחייבות להמשך פיתוח</p>
+    </div>
+  </section>
 
-            <label class="consent">
-              <input type="checkbox" name="consent" id="field-consent" checked>
-              <span id="consent-text"></span>
-            </label>
-
-            <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
-
-            <button type="submit" class="btn-primary" id="btn-submit"></button>
-          </form>
-
-          <hr class="card__divider">
-
-          <h3 class="card__title" id="contact-title"></h3>
-          <p class="card__subtitle" id="contact-subtitle"></p>
-          <ul class="contact" id="contact-list"></ul>
+  <section class="rv" id="rsvp">
+    <h2>שומרים לך מקום סביב השולחן</h2>
+    <div class="blob"></div><div class="blob b2"></div><div class="dots"></div>
+    <div class="card">
+      <form id="form" novalidate>
+        <div class="top"><h3>אישור הגעה</h3><span class="when" id="fWhen"></span></div>
+        <p class="note"><b style="color:var(--ink)">ההשתתפות ללא עלות.</b> המקומות מוגבלים ומיועדים למנהלים בכירים. הכנס מתקיים ב-Google Meet, וקישור ההצטרפות יישלח לנרשמים במייל.</p>
+        <div class="grid seg" role="group" aria-label="הגעה">
+          <button type="button" id="yes" aria-pressed="true">כן, אגיע</button>
+          <button type="button" id="no" aria-pressed="false">לא אוכל להגיע</button>
         </div>
+        <div class="grid">
+          <input id="name" placeholder="שם מלא *" autocomplete="name" aria-label="שם מלא">
+          <input id="company" placeholder="שם החברה *" autocomplete="organization" aria-label="שם החברה">
+          <input id="email" type="email" placeholder="אימייל *" autocomplete="email" aria-label="אימייל">
+          <input id="phone" type="tel" placeholder="טלפון נייד *" autocomplete="tel" inputmode="tel" aria-label="טלפון">
+          <select id="role" aria-label="תפקיד"><option>בעלים</option><option>מנכ״ל</option><option>סמנכ״ל</option><option>אחר</option></select>
+          <select id="size" aria-label="מספר עובדים"><option value="">מספר עובדים</option><option>עד 20</option><option>20–50</option><option>50–200</option><option>200+</option></select>
+          <select id="count" aria-label="כמה מגיעים" style="grid-column:1/-1"><option value="1">מגיע/ה לבד</option><option value="2">2 משתתפים</option><option value="3">3 משתתפים</option><option value="4+">4 משתתפים ומעלה</option></select>
         </div>
-      </section>
-    </main>
-  </div>
+        <label class="chk"><input type="checkbox" id="news" checked>אשמח לקבל עדכונים על אירועים נוספים של Pro Algorithm</label>
+        <div class="c"><button class="btn" type="submit" id="send">שליחת אישור הגעה</button></div>
+        <div class="err" id="err" role="alert"></div>
+        <p class="fine">מספר המקומות מוגבל · ללא מצגות מכירה</p>
+      </form>
+      <div class="done" id="done" role="status">
+        <h3 id="doneT"></h3><p id="doneP" style="color:var(--mute)"></p>
+        <a class="btn" id="mail" href="#">שליחת הפרטים במייל</a>
+        <p class="fine">או ישירות ל-sales@pro-algo.com</p>
+      </div>
+      <hr>
+      <div class="ct">
+        <h3>יצירת קשר</h3>
+        <p>יש לכם שאלה על הכנס או על הטמעת AI במפעל? נשמח לדבר.</p>
+        <div class="ctc">
+          <a href="tel:0539462842"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></i><b>טלפון</b><span dir="ltr">053-9462842</span></a>
+          <a href="mailto:sales@pro-algo.com"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></i><b>אימייל</b><span>sales@pro-algo.com</span></a>
+          <a href="https://pro-algo.com"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></i><b>אתר</b><span dir="ltr">pro-algo.com</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
 
-  <script src="js/content.js"></script>
-  <script src="js/main.js"></script>
+<footer>© Pro Algorithm · פרו אלגוריתם בע״מ, חדרה</footer>
+<div class="bar" id="bar" data-step="1">
+ <form id="bform" novalidate>
+  <p class="lbl" id="blbl">שריון מקום בחינם<span>15.12 · <bdi dir="ltr">10:00–13:00</bdi> · אונליין ב-Google Meet · מספר המקומות מוגבל</span></p>
+  <input class="s2" id="bcompany" placeholder="שם הארגון *" autocomplete="organization" aria-label="שם הארגון">
+  <select class="s2" id="brole" aria-label="תפקיד בארגון"><option value="">תפקיד בארגון</option><option>בעלים</option><option>מנכ״ל</option><option>סמנכ״ל</option><option>אחר</option></select>
+  <select class="s2" id="bsize" aria-label="מספר עובדים"><option value="">כמה עובדים</option><option>עד 20</option><option>20–50</option><option>50–200</option><option>200+</option></select>
+  <input class="s1" id="bname" placeholder="שם מלא *" autocomplete="name" aria-label="שם מלא">
+  <input class="s1" id="bphone" type="tel" placeholder="טלפון *" autocomplete="tel" inputmode="tel" aria-label="טלפון">
+  <input class="s1" id="bemail" type="email" placeholder="אימייל *" autocomplete="email" aria-label="אימייל">
+  <select class="s1" id="bcount" aria-label="כמה מגיעים"><option value="1">מגיע/ה לבד</option><option value="2">2 משתתפים</option><option value="3">3 משתתפים</option><option value="4+">4 ומעלה</option></select>
+  <button class="btn" type="submit" id="bsend">שריון מקום בחינם</button>
+  <span class="berr" id="berr" role="alert"></span>
+ </form>
+ <div class="bdone" id="bdone" hidden role="status"><b id="bdoneT"></b><a class="btn" id="bmail" href="#">שליחת הפרטים במייל</a></div>
+</div>
+
+<script>
+{
+/* ===== עריכה מהירה ===== */
+const CONFIG={
+  date:"יום שלישי, 15.12.2026",
+  end:"13:00",                  // שעת סיום
+  time:"10:00",          // לדוגמה: "09:00" (שעות ההרצאות יחושבו אוטומטית)
+  location:"אונליין ב-Google Meet · הקישור יישלח לנרשמים",
+  endpoint:"/api/rsvp"                  // כתובת השרת שמקבלת את טופס ההרשמה (JSON POST)
+};
+const $=id=>document.getElementById(id);
+{const item='<span aria-hidden="true">הטבה למשתתפי הכנס: אפיון ודמו מותאם אישית למפעל שלכם — <b>₪1,000 בלבד</b> במקום <s>₪10,000</s> · ללא התחייבות</span>';$('tkTrack').innerHTML=item.repeat(8)}
+const known=!/יעודכן/.test(CONFIG.date);
+$('fLoc').textContent=CONFIG.location;
+$('fDate').textContent="תאריך: "+CONFIG.date;
+$('fTime').innerHTML="שעה: <bdi dir='ltr'>"+CONFIG.time+(CONFIG.end?"–"+CONFIG.end:"")+"</bdi>";
+$('fWhen').textContent=known?`${CONFIG.date} · ⁦${CONFIG.time}${CONFIG.end?"–"+CONFIG.end:""}⁩ · Google Meet`:"";
+
+const P=[
+ {img:"noad",name:"נועד ג׳ורנו",role:"מנכ״ל Pro Algorithm",title:"תפקיד המנכ״ל במהפכת ה-AI",min:25,
+  pts:["ההבדל בין ארגון שמשתמש ב-AI לארגון שמתנהל באמצעות AI","איך מגדילים תפוקה עם כוח האדם הקיים","הטעויות של מנכ״לים בתחילת הדרך, ואיך מתחילים מחר בבוקר"],msg:"AI הוא לא פרויקט של מחלקת הטכנולוגיה. הוא אסטרטגיית הצמיחה של הארגון."},
+ {img:"sharon",name:"שרון",role:"מומחה AI והחזר השקעה",title:"איפה נמצא הכסף ב-AI?",min:30,
+  pts:["איך מאתרים עבודה ידנית שאפשר לקצר בין 50% ל-90%","איך מבדילים בין פתרון AI מרשים לפתרון רווחי","איך מחשבים ROI לפני שיוצאים לדרך"],msg:"לא מתחילים מהטכנולוגיה. מתחילים מהבעיה ומהערך הכלכלי של פתרונה."},
+ {img:"yariv",name:"יריב",role:"ראש צוות ומומחה לאפיון ארגוני",title:"איך מפצחים את הארגון?",min:30,
+  pts:["איך ממפים תהליכים ומגלים מה באמת קורה בשטח","איך מחלצים ידע שנמצא בראש של עובד אחד 20 שנה","איך מאפיינים את התהליך העתידי לפני שבונים מערכת"],msg:"לפני שעושים אוטומציה לתהליך, צריך לוודא שהוא תהליך נכון."},
+ {brk:true,min:10},
+ {img:"lotem",v:"?v=2",name:"לוטם אלוש",role:"דוקטורנטית, אוניברסיטת בר-אילן",title:"הפסיכולוגיה של הטמעת AI",min:35,
+  pts:["למה עובדים מתנגדים, ואיך מתמודדים עם הפחד מאובדן מקום העבודה","איך מכשירים עובד ותיק ללא רקע טכנולוגי","איך מודדים אימוץ בפועל, לא רק הדרכה"],msg:"העובדים שלכם אינם המכשול להטמעת AI. הם המפתח להצלחה שלה."},
+ {img:"tzach",name:"צח דבוש",role:"CTO ומייסד, Pro Algorithm",title:"איך הופכים מפעל למכונת AI? · הדגמה חיה",min:35,
+  pts:["AI בתוך AutoCAD, SolidWorks, ERP ותוכנות קיימות","חיבור הנדסה, מכירות, רכש וייצור — בלי להחליף תשתית","מה אפשר כבר היום, ומה עדיין דורש שיקול דעת אנושי"],msg:"הערך של AI נוצר כשמחברים תהליכים שלמים, לא משימות בודדות."}
+];
+const m=/^(\d{1,2}):(\d{2})$/.exec(CONFIG.time);let t=m?(+m[1])*60+(+m[2]):null;
+const hh=x=>String(Math.floor(x/60)%24).padStart(2,'0')+":"+String(x%60).padStart(2,'0');
+$('speakers').innerHTML=P.map(p=>{let lbl=p.min+" דק׳";if(t!==null){lbl=hh(t);t+=p.min}
+ if(p.brk)return "";
+ return `<article class="sp"><div class="ph"><div class="blob"></div><img src="img/${p.img}.jpg${p.v||''}" alt="${p.name}"><div class="dots"></div></div>
+  <div><h3>${p.name}</h3><div class="r">${p.role}</div><div class="t"><bdi>${p.title}</bdi> <small><bdi>${lbl}</bdi></small></div>
+  <ul>${p.pts.map(x=>`<li>${x}</li>`).join('')}</ul><q>${p.msg}</q></div></article>`}).join('');
+$('after').textContent="בהמשך: פאנל ושאלות פתוחות עם כל המרצים"+(t!==null?` (${hh(t)})`:"")+" · סה״כ 3 שעות, כולל הפסקת קפה";
+
+/* form */
+let coming=true;
+const setC=v=>{coming=v;$('yes').setAttribute('aria-pressed',v);$('no').setAttribute('aria-pressed',!v)};
+$('yes').onclick=()=>setC(true);$('no').onclick=()=>setC(false);
+const mailHref=d=>"mailto:sales@pro-algo.com?subject="+encodeURIComponent("אישור הגעה – המפעל בעידן ה-AI")+"&body="+encodeURIComponent(`אישור הגעה לכנס "המפעל בעידן ה-AI"\nמגיע/ה: ${d.coming}\nכמה מגיעים: ${d.count}\nשם: ${d.name}\nטלפון: ${d.phone}\nאימייל: ${d.email}\nחברה: ${d.company||''}\nתפקיד: ${d.role||''}\nעובדים: ${d.size||''}`);
+const send=async(d,btn)=>{if(!CONFIG.endpoint)return false;btn.disabled=true;try{const r=await fetch(CONFIG.endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});return r.ok}catch(e){return false}finally{btn.disabled=false}};
+
+/* sticky registration: side card on desktop; on mobile a bottom button that jumps to the form */
+if('IntersectionObserver' in window)new IntersectionObserver(e=>$('bar').classList.toggle('hide',e[0].isIntersecting),{threshold:.1}).observe($('rsvp'));
+const bar=$('bar'),narrow=matchMedia('(max-width:999px)');
+$('bform').addEventListener('submit',async ev=>{
+ ev.preventDefault();
+ if(narrow.matches){$('rsvp').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});return}
+ const d={coming:"כן",count:$('bcount').value,name:$('bname').value.trim(),phone:$('bphone').value.trim(),email:$('bemail').value.trim(),company:$('bcompany').value.trim(),role:$('brole').value,size:$('bsize').value,source:"sticky",event:"industry"};
+ if(bar.dataset.step==="1"){
+  if(!d.name||!d.phone||!/^\S+@\S+\.\S+$/.test(d.email)){$('berr').textContent="נא למלא שם, טלפון ואימייל תקין";return}
+  $('berr').textContent="";bar.dataset.step="2";
+  $('blbl').innerHTML="פרטי הארגון<span>כדי שנתאים לכם את התוכן</span>";
+  $('bsend').textContent="סיום הרשמה";$('bcompany').focus();return}
+ if(!d.company){$('berr').textContent="נא למלא את שם הארגון";return}
+ $('berr').textContent="";
+ const ok=await send(d,$('bsend'));
+ $('bform').hidden=true;$('bdone').hidden=false;
+ if(ok){$('bdoneT').textContent="תודה, נשמח לראותך! אישור עם קישור ל-Google Meet נשלח למייל שלך.";$('bmail').hidden=true}
+ else{$('bdoneT').textContent="תודה, נשמח לראותך! לחצו לשליחת הפרטים, ונשלח אישור עם קישור ל-Google Meet.";$('bmail').href=mailHref(d)}
+});
+
+$('form').addEventListener('submit',async ev=>{
+ ev.preventDefault();
+ const d={coming:coming?"כן":"לא",count:$('count').value,name:$('name').value.trim(),phone:$('phone').value.trim(),email:$('email').value.trim(),company:$('company').value.trim(),role:$('role').value,size:$('size').value,updates:$('news').checked,event:"industry"};
+ if(!d.name||!d.phone||!d.company||!/^\S+@\S+\.\S+$/.test(d.email)){$('err').textContent="נא למלא שם, טלפון, אימייל תקין ושם חברה.";return}
+ $('err').textContent="";
+ const sent=await send(d,$('send'));
+ $('mail').href=mailHref(d);
+ $('form').style.display='none';$('done').style.display='block';
+ if(sent){$('doneT').textContent=coming?"תודה, נשמח לראותך!":"תודה על העדכון";$('doneP').textContent=coming?"אישור עם קישור ל-Google Meet נשלח למייל שלך.":"נעדכן אותך על המפגשים הבאים.";$('mail').style.display='none'}
+ else{$('doneT').textContent=coming?"תודה, נשמח לראותך!":"תודה על העדכון";$('doneP').textContent="לחצו לשליחת הפרטים, ונשלח אליכם אישור עם קישור ל-Google Meet."}
+});
+}
+</script>
 </body>
 </html>
