@@ -347,7 +347,7 @@ let coming=true;
 const setC=v=>{coming=v;$('yes').setAttribute('aria-pressed',v);$('no').setAttribute('aria-pressed',!v)};
 $('yes').onclick=()=>setC(true);$('no').onclick=()=>setC(false);
 const mailHref=d=>"mailto:sales@pro-algo.com?subject="+encodeURIComponent("אישור הגעה – המפעל בעידן ה-AI")+"&body="+encodeURIComponent(`אישור הגעה לכנס "המפעל בעידן ה-AI"\nמגיע/ה: ${d.coming}\nכמה מגיעים: ${d.count}\nשם: ${d.name}\nטלפון: ${d.phone}\nאימייל: ${d.email}\nחברה: ${d.company||''}\nתפקיד: ${d.role||''}\nעובדים: ${d.size||''}`);
-const send=async(d,btn)=>{if(!CONFIG.endpoint)return false;btn.disabled=true;try{const r=await fetch(CONFIG.endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});return r.ok}catch(e){return false}finally{btn.disabled=false}};
+const send=async(d,btn)=>{if(!CONFIG.endpoint)return false;const label=btn.textContent;btn.disabled=true;btn.textContent="שולח…";try{const r=await fetch(CONFIG.endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});return r.ok}catch(e){return false}finally{btn.disabled=false;btn.textContent=label}};
 
 /* sticky registration: side card on desktop; on mobile a bottom button that jumps to the form */
 if('IntersectionObserver' in window)new IntersectionObserver(e=>$('bar').classList.toggle('hide',e[0].isIntersecting),{threshold:.1}).observe($('rsvp'));
@@ -365,7 +365,7 @@ $('bform').addEventListener('submit',async ev=>{
  $('berr').textContent="";
  const ok=await send(d,$('bsend'));
  $('bform').hidden=true;$('bdone').hidden=false;
- if(ok){$('bdoneT').textContent="תודה, נשמח לראותך! אישור עם קישור ל-Google Meet נשלח למייל שלך.";$('bmail').hidden=true}
+ if(ok){$('bdoneT').textContent="תודה, נשמח לראותך! אישור עם קישור ל-Google Meet נשלח למייל שלך. לא מוצאים? בדקו בתיקיית הספאם וסמנו \"לא ספאם\", כך גם התזכורות יגיעו.";$('bmail').hidden=true}
  else{$('bdoneT').textContent="תודה, נשמח לראותך! לחצו לשליחת הפרטים, ונשלח אישור עם קישור ל-Google Meet.";$('bmail').href=mailHref(d)}
 });
 
@@ -377,7 +377,7 @@ $('form').addEventListener('submit',async ev=>{
  const sent=await send(d,$('send'));
  $('mail').href=mailHref(d);
  $('form').style.display='none';$('done').style.display='block';
- if(sent){$('doneT').textContent=coming?"תודה, נשמח לראותך!":"תודה על העדכון";$('doneP').textContent=coming?"אישור עם קישור ל-Google Meet נשלח למייל שלך.":"נעדכן אותך על המפגשים הבאים.";$('mail').style.display='none'}
+ if(sent){$('doneT').textContent=coming?"תודה, נשמח לראותך!":"תודה על העדכון";$('doneP').textContent=(coming?"אישור עם קישור ל-Google Meet נשלח למייל שלך.":"שלחנו לך מייל עם קישור ל-Google Meet, למקרה שתוכל/י להצטרף.")+" לא מוצאים? בדקו בתיקיית הספאם וסמנו \"לא ספאם\", כך גם התזכורות יגיעו.";$('mail').style.display='none'}
  else{$('doneT').textContent=coming?"תודה, נשמח לראותך!":"תודה על העדכון";$('doneP').textContent="לחצו לשליחת הפרטים, ונשלח אליכם אישור עם קישור ל-Google Meet."}
 });
 }
