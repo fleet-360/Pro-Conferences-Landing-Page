@@ -41,6 +41,25 @@ c.meet.url = "";
 assert.strictEqual(meetInfo(c), null);
 assert.ok(!buildConfirmationEmail(data, c).icalEvent);
 
+
+// 29.12 SOLIDWORKS conference: its own key, Meet env var and reminder dates, apart from 15.12
+process.env.MEET_URL = "https://meet.google.com/aaa-bbbb-ccc";
+process.env.MEET_URL_SOLIDWORKS = "https://meet.google.com/sss-wwww-zzz";
+const sw = loadContent("solidworks");
+assert.strictEqual(sw.eventKey, "solidworks");
+assert.strictEqual(weekday("2026-12-29"), "יום שלישי");
+assert.ok(sw.details.find((d) => d.key === "date").value.startsWith("יום שלישי, 29.12.2026"));
+const swMeet = meetInfo(sw);
+assert.strictEqual(swMeet.url, "https://meet.google.com/sss-wwww-zzz");
+assert.strictEqual(swMeet.startUtc, "20261229T080000Z");
+assert.strictEqual(meetInfo(loadContent("industry")).url, "https://meet.google.com/aaa-bbbb-ccc");
+assert.strictEqual(sw.reminders.map((r) => r.date).join(), "2026-12-27,2026-12-28,2026-12-29");
+assert.ok(!sw.reminders.some((r) => c.reminders.some((x) => x.date === r.date)), "reminder dates overlap");
+assert.ok(buildConfirmationEmail(data, sw).subject.includes("29.12"));
+delete process.env.MEET_URL_SOLIDWORKS;
+assert.strictEqual(meetInfo(sw), null, "without its own link the 29.12 emails must not carry the 15.12 link");
+delete process.env.MEET_URL;
+
 const out = process.argv[2];
 if (out) {
   fs.mkdirSync(out, { recursive: true });
