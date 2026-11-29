@@ -101,7 +101,7 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 function validateRsvp(body) {
   const str = (v, max) => (typeof v === "string" ? v.trim().slice(0, max) : "");
   const data = {
-    // body.coming ("כן"/"לא"), body.updates and the extra fields come from the industry-ai page
+    // body.coming ("כן"/"לא"), body.updates and the extra fields come from the industry-ai and solidworks pages
     attending: body.attending === true || body.coming === "כן",
     name: str(body.name, 100),
     company: str(body.company, 150),
@@ -112,7 +112,7 @@ function validateRsvp(body) {
     size: str(body.size, 20),
     count: str(body.count, 10),
     source: str(body.source, 20) || "form",
-    event: ["zoom", "industry"].includes(body.event) ? body.event : "",
+    event: ["zoom", "industry", "solidworks"].includes(body.event) ? body.event : "",
     submittedAt: new Date()
   };
   const digits = data.phone.replace(/\D/g, "");
@@ -220,7 +220,8 @@ async function handleRsvp(req, res) {
 // Sends today's reminder (content.reminders[].date) to everyone registered on the site who hasn't had it,
 // and ticks it there, so a second run the same day sends nothing new.
 // Vercel sends "Authorization: Bearer <CRON_SECRET>". ?date=YYYY-MM-DD overrides today (testing).
-const REMINDER_EVENT = "industry";
+// Each event has its own reminder dates, so at most one of them sends on a given day.
+const REMINDER_EVENTS = ["industry", "solidworks"];
 
 async function handleReminders(req, res) {
   const secret = process.env.CRON_SECRET;
@@ -228,8 +229,17 @@ async function handleReminders(req, res) {
 
   const params = new URL(req.url, "http://localhost").searchParams;
   const today = params.get("date") || new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jerusalem" }).format(new Date());
-  const content = loadContent(REMINDER_EVENT);
-  const i = (content.reminders || []).findIndex((r) => r.date === today);
+  let content = null;
+  let i = -1;
+  for (const key of REMINDER_EVENTS) {
+    const c = loadContent(key);
+    const at = (c.reminders || []).findIndex((r) => r.date === today);
+    if (at >= 0) {
+      content = c;
+      i = at;
+      break;
+    }
+  }
   if (i < 0) return sendJson(res, 200, { ok: true, date: today, sent: 0, note: "no reminder today" });
 
   const column = `reminder${i + 1}`;
@@ -255,8 +265,8 @@ async function handleReminders(req, res) {
       console.error(`[reminders] ${column} to ${r.email} failed:`, err.message);
     }
   }
-  console.log(`[reminders] ${today} ${column}: sent ${sent}, failed ${failed}`);
-  sendJson(res, failed ? 500 : 200, { ok: !failed, date: today, reminder: i + 1, sent, failed });
+  console.log(`[reminders] ${today} ${content.eventKey} ${column}: sent ${sent}, failed ${failed}`);
+  sendJson(res, failed ? 500 : 200, { ok: !failed, date: today, event: content.eventKey, reminder: i + 1, sent, failed });
 }
 
 const MIME = {
@@ -282,6 +292,7 @@ function serveStatic(req, res) {
   }
   if (urlPath === "/") urlPath = "/index.html";
   if (urlPath === "/zoom" || urlPath === "/zoom/") urlPath = "/zoom/index.html";
+  if (urlPath === "/solidworks" || urlPath === "/solidworks/") urlPath = "/solidworks/index.html";
 
   // Only files inside public/ are served — keeps .env, server.js, node_modules etc. private
   const filePath = path.normalize(path.join(PUBLIC_DIR, urlPath));
