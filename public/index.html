@@ -249,7 +249,7 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:10px 0 110px}
         <div class="top"><h3>אישור הגעה</h3><span class="when" id="fWhen"></span></div>
         <p class="note"><b style="color:var(--ink)">ההשתתפות ללא עלות.</b> המקומות מוגבלים ומיועדים למנהלים בכירים. הכנס מתקיים ב-Google Meet, וקישור ההצטרפות יישלח לנרשמים במייל.</p>
         <div class="grid seg" role="group" aria-label="הגעה">
-          <button type="button" id="yes" aria-pressed="true">כן, אגיע</button>
+          <button type="button" id="yes" aria-pressed="false">כן, אגיע</button>
           <button type="button" id="no" aria-pressed="false">לא אוכל להגיע</button>
         </div>
         <div class="grid">
@@ -343,7 +343,7 @@ $('speakers').innerHTML=P.map(p=>{let lbl=p.min+" דק׳";if(t!==null){lbl=hh(t)
 $('after').textContent="בהמשך: פאנל ושאלות פתוחות עם כל המרצים"+(t!==null?` (${hh(t)})`:"")+" · סה״כ 3 שעות, כולל הפסקת קפה";
 
 /* form */
-let coming=true;
+let coming=null; // nothing preselected: everyone picks attending / not attending
 const setC=v=>{coming=v;$('yes').setAttribute('aria-pressed',v);$('no').setAttribute('aria-pressed',!v)};
 $('yes').onclick=()=>setC(true);$('no').onclick=()=>setC(false);
 const mailHref=d=>"mailto:sales@pro-algo.com?subject="+encodeURIComponent("אישור הגעה – המפעל בעידן ה-AI")+"&body="+encodeURIComponent(`אישור הגעה לכנס "המפעל בעידן ה-AI"\nמגיע/ה: ${d.coming}\nכמה מגיעים: ${d.count}\nשם: ${d.name}\nטלפון: ${d.phone}\nאימייל: ${d.email}\nחברה: ${d.company||''}\nתפקיד: ${d.role||''}\nעובדים: ${d.size||''}`);
@@ -372,6 +372,7 @@ $('bform').addEventListener('submit',async ev=>{
 $('form').addEventListener('submit',async ev=>{
  ev.preventDefault();
  const d={coming:coming?"כן":"לא",count:$('count').value,name:$('name').value.trim(),phone:$('phone').value.trim(),email:$('email').value.trim(),company:$('company').value.trim(),role:$('role').value,size:$('size').value,updates:$('news').checked,event:"industry"};
+ if(coming===null){$('err').textContent="נא לבחור אם תגיעו.";$('yes').focus();return}
  if(!d.name||!d.phone||!d.company||!/^\S+@\S+\.\S+$/.test(d.email)){$('err').textContent="נא למלא שם, טלפון, אימייל תקין ושם חברה.";return}
  $('err').textContent="";
  const sent=await send(d,$('send'));
