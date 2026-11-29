@@ -34,7 +34,7 @@
   C.rsvp.confirmation.subject = "נרשמת לכנס {title} — 15.12, 10:00";
   C.rsvp.confirmation.heading = "איזה כיף, נרשמת בהצלחה!";
   C.rsvp.confirmation.text =
-    "שמחים שנרשמת לכנס {title}. הכנס יתקיים {date} בשעות {time}, אונליין ב-Google Meet. הקישור להצטרפות נמצא כאן למטה, והזימון ליומן מצורף למייל.";
+    "שמחים שנרשמת לכנס {title}. הכנס יתקיים {date} בשעות {time}, אונליין ב-Google Meet. הקישור להצטרפות וכפתור להוספה ליומן נמצאים כאן למטה.";
   C.rsvp.confirmation.placeLabel = "איפה";
   C.rsvp.confirmation.footer = "לשאלות אפשר ליצור איתנו קשר:";
 
