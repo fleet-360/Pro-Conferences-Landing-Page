@@ -29,9 +29,9 @@ ics.split("\r\n").forEach((l) => assert.ok(Buffer.byteLength(l) <= 75, `long ics
 assert.ok(ics.includes("ORGANIZER;CN=Pro Algorithm:mailto:office@pro-algo.com"));
 assert.ok(ics.includes("mailto:test@example.com"));
 
-// Confirmation carries the invite; reminders don't, but both have the Meet button
+// No .ics invite (spam); every email has the Meet button and the add-to-calendar link
 const conf = buildConfirmationEmail(data, c);
-assert.ok(conf.icalEvent && conf.html.includes(meet.url));
+assert.ok(!conf.icalEvent && conf.html.includes(meet.url) && conf.html.includes("calendar.google.com"));
 const rem = buildConfirmationEmail(data, c, c.reminders[2], { invite: false });
 assert.ok(!rem.icalEvent && rem.html.includes(meet.url) && rem.subject.includes("היום"));
 
