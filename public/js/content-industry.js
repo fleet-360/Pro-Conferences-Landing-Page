@@ -17,9 +17,10 @@
   });
 
   // The Meet meeting is created once by hand in office@'s Google Calendar, with access set to "Open".
-  // Paste its link here (or set MEET_URL in .env / Vercel, which wins).
+  // Paste its link here (or set MEET_URL_MEP in .env / Vercel, which wins).
   C.meet = {
-    url: "https://meet.google.com/uqu-vmxu-ueq",
+    env: "MEET_URL_MEP", // own variable: MEET_URL may still hold the 15.12 meeting
+    url: "https://meet.google.com/xva-uoqb-sny",
     organizer: "office@pro-algo.com",
     // Israel time (UTC+2 in January)
     start: "2027-01-19T10:00:00+02:00",

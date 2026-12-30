@@ -17,7 +17,7 @@
   });
 
   // A separate Meet meeting, created by hand in office@'s Google Calendar with access "Open".
-  // Paste its link here, or set MEET_URL_SOLIDWORKS in Vercel (wins). MEET_URL is the 15.12 meeting.
+  // Paste its link here, or set MEET_URL_SOLIDWORKS in Vercel (wins). The main conference uses MEET_URL_MEP.
   C.meet = {
     url: "",
     env: "MEET_URL_SOLIDWORKS",

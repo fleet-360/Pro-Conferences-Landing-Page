@@ -6,9 +6,11 @@ const path = require("path");
 const { loadContent } = require("../lib/load-content");
 const { buildConfirmationEmail, meetInfo, buildIcs } = require("../lib/emails");
 
-process.env.MEET_URL = process.env.MEET_URL || "https://meet.google.com/abc-defg-hij";
+process.env.MEET_URL = "https://meet.google.com/old-link-old"; // the 15.12 link must never be used
+delete process.env.MEET_URL_MEP;
 const c = loadContent("industry");
 const meet = meetInfo(c);
+assert.strictEqual(meet.url, "https://meet.google.com/xva-uoqb-sny");
 assert.notStrictEqual(c.eventKey, "industry", "the 15.12 registrants must not get this conference's reminders");
 assert.ok(c.meet.url.startsWith("https://meet.google.com/"), "content-industry.js meet.url");
 
@@ -44,7 +46,7 @@ assert.ok(!buildConfirmationEmail(data, c).icalEvent);
 
 
 // 29.12 SOLIDWORKS conference: its own key, Meet env var and reminder dates, apart from the main conference
-process.env.MEET_URL = "https://meet.google.com/aaa-bbbb-ccc";
+process.env.MEET_URL_MEP = "https://meet.google.com/aaa-bbbb-ccc";
 process.env.MEET_URL_SOLIDWORKS = "https://meet.google.com/sss-wwww-zzz";
 const sw = loadContent("solidworks");
 assert.strictEqual(sw.eventKey, "solidworks");
@@ -59,6 +61,7 @@ assert.ok(!sw.reminders.some((r) => c.reminders.some((x) => x.date === r.date)),
 assert.ok(buildConfirmationEmail(data, sw).subject.includes("29.12"));
 delete process.env.MEET_URL_SOLIDWORKS;
 assert.strictEqual(meetInfo(sw), null, "without its own link the 29.12 emails must not carry the main conference link");
+delete process.env.MEET_URL_MEP;
 delete process.env.MEET_URL;
 
 const out = process.argv[2];
@@ -68,7 +71,7 @@ if (out) {
   const html = (m) => m.html.replace(/cid:[\w-]+/, "file:///" + logo.replace(/\\/g, "/"));
   fs.writeFileSync(path.join(out, "confirmation.html"), html(conf));
   c.reminders.forEach((r, i) => {
-    process.env.MEET_URL = "https://meet.google.com/abc-defg-hij";
+    process.env.MEET_URL_MEP = "https://meet.google.com/abc-defg-hij";
     fs.writeFileSync(path.join(out, `reminder${i + 1}.html`), html(buildConfirmationEmail(data, c, r, { invite: false })));
   });
   fs.writeFileSync(path.join(out, "invite.ics"), ics);
