@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>המפעל בעידן ה-AI | Pro Algorithm</title>
-<meta name="description" content="מאסטרקלאס אונליין למנכ״לים ובעלי מפעלים: איך AI מוריד מהעובדים שלכם את העבודה הידנית — עם אותם אנשים, בלי לשבש את הייצור.">
+<title>MEP | Pro Algorithm</title>
+<meta name="description" content="מאסטרקלאס אונליין על MEP — מיזוג אוויר, חשמל ואינסטלציה: איך AI מוריד ממתכנני המערכות את העבודה הידנית — עם אותם אנשים, בלי לשבש את הפרויקטים.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&family=Poppins:wght@700;800;900&display=swap" rel="stylesheet">
@@ -186,11 +186,11 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:10px 0 110px}
 
 <div class="wrap">
   <section class="hero">
-    <span class="pill">שלישי, 15.12.2026 · <bdi dir="ltr">10:00–13:00</bdi> · אונליין ב-Google Meet · ללא עלות</span>
+    <span class="pill">שלישי, 19.1.2027 · <bdi dir="ltr">10:00–13:00</bdi> · אונליין ב-Google Meet · ללא עלות</span>
     <p class="kicker"><span class="kw">כנס</span> AI לתעשייה</p>
-    <h1>המפעל בעידן <span class="gt">ה-AI</span></h1>
-    <p class="hook">העובדים שלכם שווים יותר ממה שהם עושים היום.</p>
-    <p class="sub">חלק גדול מהיום שלהם הולך על הקלדות, אקסלים, מיילים והצעות מחיר. בשלוש שעות תלמדו איך AI מוריד מהם את העבודה הידנית — <b>עם אותם אנשים, בלי לפטר ובלי לשבש את הייצור.</b></p>
+    <h1><span class="gt">MEP</span></h1>
+    <p class="hook">מיזוג אוויר, חשמל ואינסטלציה: המערכות שמפעילות כל מבנה.</p>
+    <p class="sub">חלק גדול מהיום של מתכנני המערכות הולך על שרטוטים, תיאום בין מערכות, כתבי כמויות ועדכוני גרסאות. בשלוש שעות תלמדו איך AI מוריד מהם את העבודה הידנית — <b>עם אותם אנשים, בלי לפטר ובלי לשבש את הפרויקטים.</b></p>
     <a class="btn" href="#rsvp">להרשמה בחינם</a>
     <div class="facts">
       <div><svg viewBox="0 0 24 24" fill="none" stroke="url(#g)" stroke-width="1.6"><rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="m15.5 10.5 6-3.5v10l-6-3.5z"/></svg><span id="fLoc"></span></div>
@@ -294,7 +294,7 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:10px 0 110px}
 <footer>© Pro Algorithm · פרו אלגוריתם בע״מ, חדרה</footer>
 <div class="bar" id="bar" data-step="1">
  <form id="bform" novalidate>
-  <p class="lbl" id="blbl">שריון מקום בחינם<span>15.12 · <bdi dir="ltr">10:00–13:00</bdi> · אונליין ב-Google Meet · מספר המקומות מוגבל</span></p>
+  <p class="lbl" id="blbl">שריון מקום בחינם<span>19.1 · <bdi dir="ltr">10:00–13:00</bdi> · אונליין ב-Google Meet · מספר המקומות מוגבל</span></p>
   <input class="s2" id="bcompany" placeholder="שם הארגון *" autocomplete="organization" aria-label="שם הארגון">
   <select class="s2" id="brole" aria-label="תפקיד בארגון"><option value="">תפקיד בארגון</option><option>בעלים</option><option>מנכ״ל</option><option>סמנכ״ל</option><option>אחר</option></select>
   <select class="s2" id="bsize" aria-label="מספר עובדים"><option value="">כמה עובדים</option><option>עד 20</option><option>20–50</option><option>50–200</option><option>200+</option></select>
@@ -312,7 +312,7 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:10px 0 110px}
 {
 /* ===== עריכה מהירה ===== */
 const CONFIG={
-  date:"יום שלישי, 15.12.2026",
+  date:"יום שלישי, 19.1.2027",
   end:"13:00",                  // שעת סיום
   time:"10:00",          // לדוגמה: "09:00" (שעות ההרצאות יחושבו אוטומטית)
   location:"אונליין ב-Google Meet · הקישור יישלח לנרשמים",
@@ -352,7 +352,7 @@ $('after').textContent="בהמשך: פאנל ושאלות פתוחות עם כל
 let coming=null; // nothing preselected: everyone picks attending / not attending
 const setC=v=>{coming=v;$('yes').setAttribute('aria-pressed',v);$('no').setAttribute('aria-pressed',!v)};
 $('yes').onclick=()=>setC(true);$('no').onclick=()=>setC(false);
-const mailHref=d=>"mailto:sales@pro-algo.com?subject="+encodeURIComponent("אישור הגעה – המפעל בעידן ה-AI")+"&body="+encodeURIComponent(`אישור הגעה לכנס "המפעל בעידן ה-AI"\nמגיע/ה: ${d.coming}\nכמה מגיעים: ${d.count}\nשם: ${d.name}\nטלפון: ${d.phone}\nאימייל: ${d.email}\nחברה: ${d.company||''}\nתפקיד: ${d.role||''}\nעובדים: ${d.size||''}`);
+const mailHref=d=>"mailto:sales@pro-algo.com?subject="+encodeURIComponent("אישור הגעה – MEP")+"&body="+encodeURIComponent(`אישור הגעה לכנס "MEP"\nמגיע/ה: ${d.coming}\nכמה מגיעים: ${d.count}\nשם: ${d.name}\nטלפון: ${d.phone}\nאימייל: ${d.email}\nחברה: ${d.company||''}\nתפקיד: ${d.role||''}\nעובדים: ${d.size||''}`);
 const send=async(d,btn)=>{if(!CONFIG.endpoint)return false;const label=btn.textContent;btn.disabled=true;btn.textContent="שולח…";try{const r=await fetch(CONFIG.endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});return r.ok}catch(e){return false}finally{btn.disabled=false;btn.textContent=label}};
 
 /* sticky registration: side card on desktop; on mobile a bottom button that jumps to the form */

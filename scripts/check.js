@@ -9,18 +9,19 @@ const { buildConfirmationEmail, meetInfo, buildIcs } = require("../lib/emails");
 process.env.MEET_URL = process.env.MEET_URL || "https://meet.google.com/abc-defg-hij";
 const c = loadContent("industry");
 const meet = meetInfo(c);
+assert.notStrictEqual(c.eventKey, "industry", "the 15.12 registrants must not get this conference's reminders");
 assert.ok(c.meet.url.startsWith("https://meet.google.com/"), "content-industry.js meet.url");
 
-// 10:00–13:00 Israel (UTC+2 in December)
-assert.strictEqual(meet.startUtc, "20261215T080000Z");
-assert.strictEqual(meet.endUtc, "20261215T110000Z");
-assert.ok(meet.calendarUrl.includes("dates=20261215T080000Z/20261215T110000Z"));
+// 10:00–13:00 Israel (UTC+2 in January)
+assert.strictEqual(meet.startUtc, "20270119T080000Z");
+assert.strictEqual(meet.endUtc, "20270119T110000Z");
+assert.ok(meet.calendarUrl.includes("dates=20270119T080000Z/20270119T110000Z"));
 
 // Dates and weekdays as on the page
 const weekday = (iso) => new Date(iso + "T12:00:00Z").toLocaleDateString("he-IL", { weekday: "long", timeZone: "UTC" });
-assert.strictEqual(weekday("2026-12-15"), "יום שלישי");
-assert.ok(c.details.find((d) => d.key === "date").value.startsWith("יום שלישי, 15.12.2026"));
-assert.strictEqual(c.reminders.map((r) => r.date).join(), "2026-12-13,2026-12-14,2026-12-15");
+assert.strictEqual(weekday("2027-01-19"), "יום שלישי");
+assert.ok(c.details.find((d) => d.key === "date").value.startsWith("יום שלישי, 19.1.2027"));
+assert.strictEqual(c.reminders.map((r) => r.date).join(), "2027-01-17,2027-01-18,2027-01-19");
 
 // Invite: CRLF lines, none longer than 75 bytes, attendee + organizer present
 const data = { name: "ישראל ישראלי", email: "test@example.com" };
@@ -42,7 +43,7 @@ assert.strictEqual(meetInfo(c), null);
 assert.ok(!buildConfirmationEmail(data, c).icalEvent);
 
 
-// 29.12 SOLIDWORKS conference: its own key, Meet env var and reminder dates, apart from 15.12
+// 29.12 SOLIDWORKS conference: its own key, Meet env var and reminder dates, apart from the main conference
 process.env.MEET_URL = "https://meet.google.com/aaa-bbbb-ccc";
 process.env.MEET_URL_SOLIDWORKS = "https://meet.google.com/sss-wwww-zzz";
 const sw = loadContent("solidworks");
@@ -57,7 +58,7 @@ assert.strictEqual(sw.reminders.map((r) => r.date).join(), "2026-12-27,2026-12-2
 assert.ok(!sw.reminders.some((r) => c.reminders.some((x) => x.date === r.date)), "reminder dates overlap");
 assert.ok(buildConfirmationEmail(data, sw).subject.includes("29.12"));
 delete process.env.MEET_URL_SOLIDWORKS;
-assert.strictEqual(meetInfo(sw), null, "without its own link the 29.12 emails must not carry the 15.12 link");
+assert.strictEqual(meetInfo(sw), null, "without its own link the 29.12 emails must not carry the main conference link");
 delete process.env.MEET_URL;
 
 const out = process.argv[2];
